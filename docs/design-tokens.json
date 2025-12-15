@@ -1,0 +1,279 @@
+{
+  "colors": {
+    "gradient": {
+      "pickup": {
+        "value": "#4ade80",
+        "description": "Green pickup state, journey start"
+      },
+      "transit": {
+        "value": "#10b981", 
+        "description": "Middle journey state"
+      },
+      "delivery": {
+        "value": "#dc2626",
+        "description": "Red delivery completion state"
+      },
+      "full": {
+        "value": "linear-gradient(135deg, #4ade80 0%, #dc2626 100%)",
+        "description": "Complete journey gradient for CTAs"
+      }
+    },
+    "neutral": {
+      "50": {
+        "value": "#fafafa",
+        "description": "Page backgrounds"
+      },
+      "100": {
+        "value": "#f5f5f5", 
+        "description": "Card backgrounds, surface layer"
+      },
+      "200": {
+        "value": "#e5e5e5",
+        "description": "Dividers, disabled states"
+      },
+      "600": {
+        "value": "#525252",
+        "description": "Secondary text, AA compliant"
+      },
+      "900": {
+        "value": "#171717",
+        "description": "Primary text, headings, AAA compliant"
+      },
+      "white": {
+        "value": "#ffffff",
+        "description": "Text on dark, card surfaces"
+      }
+    },
+    "semantic": {
+      "success": {
+        "value": "#10b981",
+        "description": "Delivery confirmed, payment success"
+      },
+      "warning": {
+        "value": "#f59e0b",
+        "description": "Pending quotes, scheduling conflicts"
+      },
+      "error": {
+        "value": "#dc2626", 
+        "description": "Failed payments, validation errors"
+      },
+      "info": {
+        "value": "#3b82f6",
+        "description": "Driver notifications, tracking updates"
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": {
+        "value": "'Inter', 'Helvetica Neue', system-ui, sans-serif",
+        "description": "Primary font for all text"
+      },
+      "mono": {
+        "value": "'JetBrains Mono', 'Monaco', monospace",
+        "description": "Monospace for tracking codes"
+      }
+    },
+    "fontSize": {
+      "hero": {
+        "value": "3rem",
+        "mobile": "2.25rem", 
+        "description": "Homepage hero, major CTAs"
+      },
+      "xl": {
+        "value": "2.25rem",
+        "mobile": "1.75rem",
+        "description": "Page titles, section headers"
+      },
+      "lg": {
+        "value": "1.5rem",
+        "mobile": "1.25rem", 
+        "description": "Card titles, form headers"
+      },
+      "base": {
+        "value": "1rem",
+        "description": "Body text, form inputs"
+      },
+      "sm": {
+        "value": "0.875rem",
+        "description": "Captions, secondary info"
+      },
+      "xs": {
+        "value": "0.75rem", 
+        "description": "Labels, metadata"
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "value": "400",
+        "description": "Body text"
+      },
+      "medium": {
+        "value": "500",
+        "description": "Emphasized text, labels"
+      },
+      "semibold": {
+        "value": "600", 
+        "description": "Subheadings, card titles"
+      },
+      "bold": {
+        "value": "700",
+        "description": "Headings, hero text"
+      }
+    },
+    "lineHeight": {
+      "tight": {
+        "value": "1.1",
+        "description": "Hero text, large headlines"
+      },
+      "normal": {
+        "value": "1.3", 
+        "description": "Subheadings, card titles"
+      },
+      "relaxed": {
+        "value": "1.6",
+        "description": "Body text, readable content"
+      }
+    }
+  },
+  "spacing": {
+    "xs": {
+      "value": "0.5rem",
+      "description": "Icon gaps, tight element spacing"
+    },
+    "sm": {
+      "value": "0.75rem",
+      "description": "Form field vertical spacing"
+    },
+    "base": {
+      "value": "1rem", 
+      "description": "Standard element spacing"
+    },
+    "md": {
+      "value": "1.5rem",
+      "description": "Related section spacing"
+    },
+    "lg": {
+      "value": "2rem",
+      "description": "Unrelated section spacing"
+    },
+    "xl": {
+      "value": "3rem",
+      "description": "Major section breaks"
+    },
+    "2xl": {
+      "value": "4rem",
+      "description": "Page section spacing"
+    },
+    "3xl": {
+      "value": "6rem",
+      "description": "Homepage hero spacing"
+    }
+  },
+  "borderRadius": {
+    "sm": {
+      "value": "0.5rem",
+      "description": "Input fields, small buttons"
+    },
+    "base": {
+      "value": "0.75rem", 
+      "description": "Cards, standard buttons"
+    },
+    "lg": {
+      "value": "1rem",
+      "description": "Modals, major containers"
+    },
+    "full": {
+      "value": "9999px",
+      "description": "Pills, circular avatars"
+    }
+  },
+  "boxShadow": {
+    "sm": {
+      "value": "0 1px 3px rgb(0 0 0 / 0.1)",
+      "description": "Input focus, subtle lift"
+    },
+    "card": {
+      "value": "0 4px 12px rgb(0 0 0 / 0.08)",
+      "description": "Cards, dropdown menus"
+    },
+    "cardHover": {
+      "value": "0 8px 24px rgb(0 0 0 / 0.12)",
+      "description": "Card hover states"
+    },
+    "modal": {
+      "value": "0 20px 40px rgb(0 0 0 / 0.15)", 
+      "description": "Modals, major overlays"
+    }
+  },
+  "animation": {
+    "duration": {
+      "fast": {
+        "value": "150ms",
+        "description": "Micro-interactions, hover states"
+      },
+      "base": {
+        "value": "250ms",
+        "description": "Standard transitions, form focus"
+      },
+      "slow": {
+        "value": "400ms",
+        "description": "Page transitions, gradient animations"
+      }
+    },
+    "easing": {
+      "smooth": {
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "description": "Standard easing function"
+      },
+      "bounce": {
+        "value": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+        "description": "Success states, CTA emphasis"
+      }
+    }
+  },
+  "breakpoints": {
+    "sm": {
+      "value": "480px", 
+      "description": "Mobile landscape"
+    },
+    "md": {
+      "value": "768px",
+      "description": "Tablet portrait"
+    },
+    "lg": {
+      "value": "1024px",
+      "description": "Desktop"
+    },
+    "xl": {
+      "value": "1280px",
+      "description": "Large desktop"
+    }
+  },
+  "container": {
+    "padding": {
+      "mobile": {
+        "value": "1.25rem",
+        "description": "Mobile container padding"
+      },
+      "desktop": {
+        "value": "2.5rem", 
+        "description": "Desktop container padding"
+      }
+    },
+    "maxWidth": {
+      "sm": {
+        "value": "100%"
+      },
+      "md": {
+        "value": "748px"
+      },
+      "lg": {
+        "value": "1004px"
+      },
+      "xl": {
+        "value": "1260px"
+      }
+    }
+  }
+}

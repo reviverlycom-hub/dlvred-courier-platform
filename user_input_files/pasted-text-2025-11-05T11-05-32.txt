@@ -1,0 +1,289 @@
+Build a best-in-class courier website & booking app for dlvred.com
+Brand & Tone
+
+Name: dlvred (domain: dlvred.com).
+
+Tagline: “Fast. Careful. Fairly priced.”
+
+Voice: clear, straight-talking, no fluff.
+
+Visuals: bold, minimal, high contrast; use a bright accent (e.g., red) and lots of white space. Mobile-first.
+
+What we do
+
+Small man-and-van courier covering the UK. Anything that fits in a LWB Mercedes Sprinter: from high-value “special delivery” envelopes to sofas and small machines. One-man and two-man options.
+
+Core Goals
+
+Instant, trustworthy per-mile quote.
+
+Frictionless booking (one or two-person crew).
+
+Contact in one tap.
+
+Clean, fast, accessible UX.
+
+Owner can easily change pricing, surcharges, blackout dates, and service areas.
+
+Pages & Sections (Sitemap)
+
+Home
+
+Hero: instant quote widget + phone/WhatsApp “Call Now” buttons.
+
+Trust strip: “UK-wide • Fully insured • Real-time tracking optional • Fixed per-mile pricing”.
+
+Services grid (Same-Day, Next-Day, Two-Man, White-Glove/Room-of-Choice, Bulky & Fragile, Trade & Multi-drop, Events & Exhibitions, eCommerce Collections/Returns).
+
+Featured reviews/testimonials.
+
+CTA: “Get an instant quote” + “Book now”.
+
+Get a Quote (calculator page)
+
+UK postcode-to-postcode distance lookup (road miles).
+
+Pricing shown live (see Pricing Model below).
+
+Toggle: Two-man crew (applies day-rate supplement).
+
+Options: waiting time, stairs/floors, heavy item (>70kg), assembly/pack-down, out-of-hours, congestion/ULEZ.
+
+Shows ETA windows and earliest available slots.
+
+Button: Book this job → prefilled booking form.
+
+Book a Delivery (checkout flow)
+
+Step 1: From/To details (postcodes, addresses, contact names, numbers, site notes, parking info).
+
+Step 2: Items (type, quantity, dims, weight, photos).
+
+Step 3: Choose One-man or Two-man; pick time window.
+
+Step 4: Price summary (line items, VAT if applicable), deposit or pay-in-full. Payment via Stripe/PayPal + Apple/Google Pay.
+
+Confirmation page + email/SMS with booking reference.
+
+Services (detail pages per service with FAQs, inclusions/exclusions, typical use cases, SLAs).
+
+Trade & Multi-Drop (B2B: daily routes, store to warehouse, events—lead capture form).
+
+Coverage & Fleet (UK coverage map, vehicle specs of LWB Sprinter).
+
+About & Insurance (credentials, insurance certificates download, method statement).
+
+Contact (smart form + phone, WhatsApp, email).
+
+Customer Portal (optional MVP): view bookings, invoices, addresses; re-book.
+
+Legal: Privacy, Terms, Cookie, Insurance docs.
+
+Pricing Model (configurable)
+
+Implement a transparent pence-per-mile engine with editable settings in admin:
+
+Base Formula (example; make all values editable):
+
+price_ex_vat =
+  max(min_job_fee,
+      base_pickup_fee
+    + (road_miles * pence_per_mile)
+    + (stairs_floors * stairs_fee_per_floor)
+    + (heavy_items_count * heavy_item_fee)
+    + waiting_minutes * waiting_fee_per_min
+    + (out_of_hours ? out_of_hours_surcharge : 0)
+    + (congestion_zone ? ulez_congestion_fee : 0)
+    + (two_man ? two_man_day_rate_or_pro_rata : 0)
+  )
+
+
+Road miles: compute via UK road network between postcodes.
+
+Two-man supplement: add a day rate (configurable) or time-pro-rated amount based on booked slot.
+
+Min job fee: to cover short jobs.
+
+Banding: allow tiered per-mile (e.g., 0–20 mi, 21–80 mi, 81–200 mi, 200+ mi) each with its own pence/mile.
+
+Rounding: round to nearest £1; show VAT on summary if applicable.
+
+SLA surcharge: same-day vs next-day multipliers (editable).
+
+Discount codes: % or fixed amount.
+
+Admin Controls (must have):
+
+Edit all price variables and bands.
+
+Toggle services and surcharges.
+
+Set blackout dates and capacity limits.
+
+Override a quote manually and lock price for a saved booking.
+
+Booking & Ops Requirements
+
+Time slots: AM (08:00–12:00), PM (12:00–16:00), Evening (16:00–20:00) + exact-time surcharge option.
+
+Capacity logic: block slots automatically when crewed out.
+
+Two-man crew: enforce required for >70kg or oversized items.
+
+Notes & Risk: fields for access, lifts, parking restrictions, fragile warnings.
+
+File upload: item photos.
+
+Notifications: email + SMS on quote, booking confirmation, 24-hr reminder, “on route”, “delivered”, receipt.
+
+Tracking (MVP): shareable tracking link with status (Booked → En-route → On-site → Delivered), optional live location if available.
+
+Driver app/ops view (basic): job list with addresses, contact, notes; mark statuses; capture signatures & delivery photos.
+
+Contact & Lead Forms
+
+Single universal contact form with reason selector (general / trade / multi-drop / events).
+
+Fields: name, email, phone (required), company (optional), message, file upload (PDF/spec).
+
+Auto-routing: trade inquiries flagged in admin.
+
+Auto-response with SLA (“We reply within 1 working hour 08:00–18:00”).
+
+Tech & Integrations
+
+Distance lookup: UK postcode geocoding + road distance (e.g., Google Distance Matrix or open alternative).
+
+Payments: Stripe/PayPal (one-off payments + deposits).
+
+Comms: Twilio (or equivalent) for SMS; Mailgun/SendGrid for email.
+
+CRM/Inbox: pipe all forms and bookings into a lightweight CRM (tags: new-quote, new-booking, trade-lead).
+
+Analytics: GA4, server-side events for quote started/finished, booking started/finished, abandon points.
+
+Schema.org: LocalBusiness + Product/Offer markup for services & price ranges.
+
+SEO: fast pages, crisp H1/H2s, city/route landing pages (e.g., “London ↔ Manchester same-day courier”).
+
+Performance: Lighthouse 95+ mobile; lazy-load maps; no render-blocking bloat.
+
+UX Details (must be clean & clear)
+
+Quote widget visible above the fold on Home and fixed “Get Quote” button on mobile.
+
+Sticky footer on mobile with Quote • Book • Call.
+
+Clear “One-man / Two-man” toggle with price change preview.
+
+Price breakdown in plain English with tooltips.
+
+Accessibility: WCAG 2.2 AA; focus states, ARIA labels, keyboard nav.
+
+Error states that actually help (e.g., invalid postcode hint).
+
+Save a quote & email it (valid 7 days).
+
+Example Calculator Config (seed defaults; all editable)
+{
+  "min_job_fee": 45.00,
+  "base_pickup_fee": 10.00,
+  "pence_per_mile_bands": [
+    {"max_miles": 20, "ppm": 2.00},
+    {"max_miles": 80, "ppm": 1.60},
+    {"max_miles": 200, "ppm": 1.30},
+    {"max_miles": null, "ppm": 1.10}
+  ],
+  "two_man": {
+    "enabled": true,
+    "day_rate": 160.00,
+    "pro_rata_per_hour": 22.50,
+    "rounding": "nearest_pound"
+  },
+  "waiting_fee_per_min": 0.50,
+  "stairs_fee_per_floor": 8.00,
+  "heavy_item_fee": 25.00,
+  "out_of_hours_surcharge": 20.00,
+  "ulez_congestion_fee": 15.00,
+  "same_day_multiplier": 1.25,
+  "next_day_multiplier": 1.00,
+  "vat_enabled": true,
+  "currency": "GBP"
+}
+
+
+Note: These are placeholder figures—owner will set real rates based on current UK market averages.
+
+Forms & Fields (exact)
+
+Quote form (inline):
+
+From postcode (required)
+
+To postcode (required)
+
+Item category (dropdown)
+
+Weight & dimensions (optional)
+
+Floors/stairs (0,1,2,3+)
+
+Service speed (Same-Day / Next-Day)
+
+Two-man crew (toggle)
+
+Out-of-hours (toggle)
+
+Show price + “Book this job”.
+
+Booking form (checkout):
+
+Pickup name, phone, email
+
+Pickup address (auto-complete), parking notes
+
+Delivery name, phone, email
+
+Delivery address, access notes
+
+Items list (name, qty, dims/weight, photos)
+
+Preferred slot (AM/PM/Evening or Exact)
+
+Payment (deposit/full), terms checkbox
+
+Admin Back-Office
+
+Dashboard: today/tomorrow jobs, revenue, utilization, abandoned quotes.
+
+Calendar view: crew and vehicle scheduling; drag-drop reassign.
+
+Job export (CSV/PDF), invoices/receipts.
+
+Editable templates (emails/SMS).
+
+Promo codes.
+
+Manual quote override + lock.
+
+User roles (owner, dispatcher, driver).
+
+Content Hints (you can generate starter copy)
+
+Hero H1: “Couriered properly.”
+
+Sub: “Instant per-mile quotes across the UK. One-man or two-man crews. From precious paperwork to bulky sofas.”
+
+CTA buttons: “Get an instant quote” / “Book now”.
+
+Success Criteria
+
+A visitor can get a postcode-to-postcode price in < 5 seconds, book in < 2 minutes, and contact us in one tap.
+
+All pricing variables and surcharges are editable without code.
+
+Mobile Lighthouse ≥ 95.
+
+WCAG 2.2 AA.
+
+Working emails/SMS, payments, and PDFs.

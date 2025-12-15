@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply font-sans;
+  }
+  
+  body {
+    @apply text-neutral-900 bg-neutral-50;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-journey {
+    background: linear-gradient(135deg, #4ade80 0%, #dc2626 100%);
+  }
+  
+  .text-gradient-pickup {
+    color: #4ade80;
+  }
+  
+  .text-gradient-delivery {
+    color: #dc2626;
+  }
+}
